@@ -1,0 +1,21 @@
+appId: com.zchess.desktop
+productName: Z Chess
+directories:
+  output: release
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - package.json
+extraResources:
+  - from: electron/bin/stockfish
+    to: stockfish
+    filter:
+      - "**/*"
+win:
+  signAndEditExecutable: false
+  target:
+    - nsis
+    - portable
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
